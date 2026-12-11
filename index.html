@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dad's Radio</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b2a41">
+<style>
+  body { font-family: sans-serif; margin: 0; background: #1b2a41; color: #fff; font-size: 20px; }
+  header { padding: 16px; background: #0f1a2b; position: sticky; top: 0; }
+  #now { font-size: 18px; color: #9fd3ff; min-height: 24px; }
+  #stop { font-size: 20px; padding: 10px 20px; margin-top: 8px; border-radius: 8px; border: none; }
+  h2 { padding: 0 16px; font-size: 22px; }
+  .row { display: flex; align-items: center; gap: 8px; margin: 8px 16px; }
+  .play { flex: 1; text-align: left; font-size: 20px; padding: 16px; border-radius: 10px;
+          border: none; background: #2e4a70; color: #fff; }
+  .play.on { background: #2f8f5b; }
+  .small { font-size: 14px; color: #ccc; display: block; }
+  .icon { font-size: 22px; padding: 14px; border-radius: 10px; border: none; }
+  #q { width: 100%; box-sizing: border-box; font-size: 20px; padding: 12px; border-radius: 8px; border: none; }
+  #searchbox { padding: 0 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div id="now">Tap a station to play</div>
+  <button id="stop">⏹ Stop</button>
+</header>
+
+<h2>Favourites</h2>
+<div id="favs"></div>
+
+<h2>Find new stations</h2>
+<div id="searchbox">
+  <input id="q" placeholder="Name, genre or country…" enterkeyhint="search">
+</div>
+<div id="results"></div>
+
+<audio id="player" preload="none"></audio>
+
+<script>
+// ===== EDIT DAD'S STATIONS HERE =====
+const FAVOURITES = [
+  { name: "BBC World Service" },
+  { name: "Classic FM" },
+  // { name: "My Station", url: "https://example.com/stream.mp3" },
+];
+// ====================================
+
+const SERVERS = ["de1", "nl1", "at1"].map(s => `https://${s}.api.radio-browser.info`);
+const player = document.getElementById("player");
+const now = document.getElementById("now");
+let favList = [];   // resolved favourites
+let current = -1;   // index in favList
+
+async function api(path) {
+  for (const s of SERVERS) {
+    try {
+      const r = await fetch(s + path);
+      if (r.ok) return await r.json();
+    } catch (e) {}
+  }
+  return [];
+}
+
+function usable(st) {
+  return st.url_resolved && st.url_resolved.startsWith("https") &&
+         /mp3|aac/i.test(st.codec || "mp3");
+}
+
+async function lookup(name) {
+  const cached = localStorage.getItem("st:" + name);
+  if (cached) return JSON.parse(cached);
+  const list = await api(`/json/stations/byname/${encodeURIComponent(name)}?hidebroken=true&order=clickcount&reverse=true&limit=20`);
+  const st = list.find(usable);
+  if (!st) return null;
+  const found = { name, url: st.url_resolved, bitrate: st.bitrate };
+  localStorage.setItem("st:" + name, JSON.stringify(found));
+  return found;
+}
+
+function saved() { return JSON.parse(localStorage.getItem("savedFavs") || "[]"); }
+
+async function loadFavs() {
+  const all = [...FAVOURITES, ...saved()];
+  favList = [];
+  for (const f of all) {
+    const st = f.url ? f : await lookup(f.name);
+    favList.push(st || { name: f.name, url: null });
+  }
+  drawFavs();
+}
+
+function drawFavs() {
+  const box = document.getElementById("favs");
+  box.innerHTML = "";
+  favList.forEach((st, i) => {
+    const row = document.createElement("div");
+    row.className = "row";
+    const b = document.createElement("button");
+    b.className = "play" + (i === current ? " on" : "");
+    b.innerHTML = st.name + `<span class="small">${st.url ? (st.bitrate ? st.bitrate + " kbps" : "") : "Not found – try search"}</span>`;
+    b.onclick = () => playFav(i);
+    row.appendChild(b);
+    box.appendChild(row);
+  });
+}
+
+function playStream(name, url) {
+  player.src = url;
+  player.play().then(() => {
+    now.textContent = "▶ " + name;
+  }).catch(() => { now.textContent = "Couldn't play " + name; });
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: "Dad's Radio" });
+  }
+}
+
+function playFav(i) {
+  const st = favList[i];
+  if (!st || !st.url) return;
+  current = i;
+  playStream(st.name, st.url);
+  drawFavs();
+}
+
+function step(d) {
+  if (!favList.length) return;
+  let i = current;
+  for (let n = 0; n < favList.length; n++) {
+    i = (i + d + favList.length) % favList.length;
+    if (favList[i].url) return playFav(i);
+  }
+}
+
+document.getElementById("stop").onclick = () => {
+  player.pause(); player.removeAttribute("src"); player.load();
+  now.textContent = "Stopped"; current = -1; drawFavs();
+};
+
+if ("mediaSession" in navigator) {
+  navigator.mediaSession.setActionHandler("play", () => player.play());
+  navigator.mediaSession.setActionHandler("pause", () => player.pause());
+  navigator.mediaSession.setActionHandler("nexttrack", () => step(1));
+  navigator.mediaSession.setActionHandler("previoustrack", () => step(-1));
+}
+
+async function search(q) {
+  const box = document.getElementById("results");
+  box.innerHTML = "<p style='padding:0 16px'>Searching…</p>";
+  const [byName, byTag] = await Promise.all([
+    api(`/json/stations/search?name=${encodeURIComponent(q)}&hidebroken=true&order=clickcount&reverse=true&limit=40`),
+    api(`/json/stations/search?tag=${encodeURIComponent(q)}&hidebroken=true&order=clickcount&reverse=true&limit=40`)
+  ]);
+  const seen = new Set();
+  const list = [...byName, ...byTag].filter(s => usable(s) && !seen.has(s.stationuuid) && seen.add(s.stationuuid));
+  box.innerHTML = list.length ? "" : "<p style='padding:0 16px'>No stations found.</p>";
+  list.slice(0, 40).forEach(st => {
+    const row = document.createElement("div");
+    row.className = "row";
+    const b = document.createElement("button");
+    b.className = "play";
+    b.innerHTML = st.name + `<span class="small">${st.country || ""} · ${st.bitrate || "?"} kbps · ${st.codec}</span>`;
+    b.onclick = () => { current = -1; drawFavs(); playStream(st.name, st.url_resolved); };
+    const star = document.createElement("button");
+    star.className = "icon"; star.textContent = "⭐";
+    star.onclick = () => {
+      const s = saved();
+      s.push({ name: st.name, url: st.url_resolved, bitrate: st.bitrate });
+      localStorage.setItem("savedFavs", JSON.stringify(s));
+      loadFavs(); star.textContent = "✔";
+    };
+    const link = document.createElement("button");
+    link.className = "icon"; link.textContent = "🔗";
+    link.onclick = () => { navigator.clipboard.writeText(st.url_resolved); link.textContent = "✔"; };
+    row.append(b, star, link);
+    box.appendChild(row);
+  });
+}
+
+document.getElementById("q").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.value.trim()) search(e.target.value.trim());
+});
+
+loadFavs();
+</script>
+</body>
+</html>
