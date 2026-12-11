@@ -5,17 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Internet Radio</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1b2a41">
+<meta name="theme-color" content="#000000">
 <style>
-  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; margin: 0;
-         background: #1b2a41; color: #fff; font-size: 20px; }
-  header { padding: 12px 16px; background: #0f1a2b; position: sticky; top: 0; z-index: 5; }
-  #now { font-size: 18px; color: #9fd3ff; min-height: 24px; }
+  /* Colours match Dad's original radio_0.09 page */
+  :root {
+    --bg: #000000;          /* black page */
+    --panel: #0d0d0d;       /* buttons and header */
+    --line: #262626;
+    --gold: #b8860b;        /* DarkGoldenRod: category headings */
+    --cyan: #008b8b;        /* darkcyan: status text and labels */
+    --grey: #808080;        /* Grey: station links */
+    --playing: #00008b;     /* DarkBlue: highlighted station */
+    --red: #ff0000;         /* red: tap feedback */
+  }
+  body { font-family: "Segoe UI", Arial, sans-serif; margin: 0;
+         background: var(--bg); color: var(--cyan); font-size: 20px; }
+  header { padding: 12px 16px; background: var(--bg); position: sticky; top: 0; z-index: 5;
+           border-bottom: 1px solid var(--line); }
+  #now { font-size: 18px; color: var(--cyan); min-height: 24px; }
   .bar { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
-  .bar button { font-size: 18px; padding: 10px 12px; border-radius: 8px; border: none; flex: none; }
+  .bar button { font-size: 18px; padding: 10px 12px; border-radius: 8px; flex: none;
+                background: var(--panel); color: var(--cyan); border: 1px solid var(--line); }
   #q { flex: 1; min-width: 0; box-sizing: border-box; font-size: 18px; padding: 10px; border-radius: 8px;
-       border: none; font-family: inherit; }
+       background: var(--panel); color: var(--cyan); border: 1px solid var(--line); font-family: inherit; }
+  #q::placeholder { color: var(--grey); }
   #fs { display: none; }
+  details { margin: 0; border-bottom: 1px solid var(--line); }
+  summary { padding: 14px 16px; font-size: 22px; font-weight: 700; cursor: pointer; color: var(--gold); }
+  summary .count { font-weight: 400; font-size: 15px; color: var(--grey); }
+  h2 { padding: 0 16px; font-size: 21px; margin: 18px 0 6px; color: var(--cyan); }
+  .row { display: flex; align-items: center; gap: 8px; margin: 6px 16px; }
+  .play { flex: 1; text-align: left; font-size: 19px; padding: 14px; border-radius: 10px;
+          border: 1px solid var(--line); background: var(--panel); color: var(--grey); font-family: inherit; }
+  .play:active, .bar button:active, .icon:active { color: var(--red); }
+  .play.on { background: var(--playing); color: #fff; border-color: var(--playing); }
+  .play.web { font-style: italic; }
+  .small { font-size: 13px; color: var(--cyan); display: block; margin-top: 2px; font-style: normal; }
+  .play.on .small { color: #cfe; }
+  .icon { font-size: 21px; padding: 12px; border-radius: 10px; text-decoration: none;
+          background: var(--panel); color: var(--grey); border: 1px solid var(--line); }
+  .hidden { display: none; }
+  p.note { padding: 0 16px; color: var(--grey); }
+  @media (hover: hover) {
+    .play:hover, .bar button:hover, .icon:hover { background: var(--playing); color: #fff; }
+  }
   @media (orientation: landscape) and (max-height: 500px) {
     header { padding: 6px 16px; display: flex; align-items: center; gap: 12px; }
     #now { flex: 0 1 35%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -23,20 +56,6 @@
     #fs { display: inline-block; }
     summary { padding: 10px 16px; }
   }
-  details { margin: 6px 0; border-bottom: 1px solid #2a3d5c; }
-  summary { padding: 14px 16px; font-size: 21px; font-weight: 600; cursor: pointer; }
-  summary .count { font-weight: 400; font-size: 15px; color: #aab; }
-  h2 { padding: 0 16px; font-size: 21px; margin: 18px 0 6px; }
-  .row { display: flex; align-items: center; gap: 8px; margin: 8px 16px; }
-  .play { flex: 1; text-align: left; font-size: 19px; padding: 14px; border-radius: 10px;
-          border: none; background: #2e4a70; color: #fff; font-family: inherit; }
-  .play.on { background: #2f8f5b; }
-  .play.web { background: #3a3f55; }
-  .small { font-size: 13px; color: #ccd; display: block; margin-top: 2px; }
-  .icon { font-size: 21px; padding: 12px; border-radius: 10px; border: none; text-decoration: none;
-          background: #dde; color: #000; }
-  .hidden { display: none; }
-  p.note { padding: 0 16px; color: #ccd; }
 </style>
 </head>
 <body>
