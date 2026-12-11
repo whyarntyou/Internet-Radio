@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dad's Radio</title>
+<title>Internet Radio</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1b2a41">
 <style>
@@ -40,7 +40,7 @@
 <audio id="player" preload="none"></audio>
 
 <script>
-// ===== EDIT DAD'S STATIONS HERE =====
+// ===== EDIT FAVORITE STATIONS HERE =====
 const FAVOURITES = [
   { name: "BBC World Service" },
   { name: "Classic FM" },
@@ -113,7 +113,7 @@ function playStream(name, url) {
     now.textContent = "▶ " + name;
   }).catch(() => { now.textContent = "Couldn't play " + name; });
   if ("mediaSession" in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: "Dad's Radio" });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: "Internet Radio" });
   }
 }
 
