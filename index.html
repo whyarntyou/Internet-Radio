@@ -322,8 +322,7 @@ qBox.addEventListener("keydown", e => {
   if (e.key === "Enter" && qBox.value.trim()) { qBox.blur(); search(qBox.value.trim()); }
 });
 
-/* ---------- Full screen when the phone is turned sideways ---------- */
-const landscape = () => window.matchMedia("(orientation: landscape)").matches;
+/* ---------- Full screen button (shown when the phone is sideways) ---------- */
 const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
 function goFull() {
   const el = document.documentElement;
@@ -334,11 +333,6 @@ function leaveFull() {
   const ex = document.exitFullscreen || document.webkitExitFullscreen;
   if (ex && isFull()) { try { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 }
-// Browsers only allow full screen after a tap, so: turn sideways, and the first tap goes full screen.
-document.addEventListener("click", () => { if (landscape()) goFull(); }, true);
-window.matchMedia("(orientation: landscape)").addEventListener("change", e => {
-  if (e.matches) goFull(); else leaveFull();
-});
 document.getElementById("fs").onclick = () => isFull() ? leaveFull() : goFull();
 
 /* ---------- Start ---------- */
