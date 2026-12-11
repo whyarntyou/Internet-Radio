@@ -7,137 +7,262 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1b2a41">
 <style>
-  body { font-family: sans-serif; margin: 0; background: #1b2a41; color: #fff; font-size: 20px; }
-  header { padding: 16px; background: #0f1a2b; position: sticky; top: 0; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; margin: 0;
+         background: #1b2a41; color: #fff; font-size: 20px; }
+  header { padding: 12px 16px; background: #0f1a2b; position: sticky; top: 0; z-index: 5; }
   #now { font-size: 18px; color: #9fd3ff; min-height: 24px; }
-  #stop { font-size: 20px; padding: 10px 20px; margin-top: 8px; border-radius: 8px; border: none; }
-  h2 { padding: 0 16px; font-size: 22px; }
+  .bar { display: flex; gap: 8px; margin-top: 8px; }
+  .bar button { font-size: 18px; padding: 10px 14px; border-radius: 8px; border: none; }
+  #q { width: 100%; box-sizing: border-box; font-size: 19px; padding: 10px; border-radius: 8px;
+       border: none; margin-top: 8px; }
+  #hint { font-size: 13px; color: #aab; margin-top: 4px; }
+  details { margin: 6px 0; border-bottom: 1px solid #2a3d5c; }
+  summary { padding: 14px 16px; font-size: 21px; font-weight: 600; cursor: pointer; }
+  summary .count { font-weight: 400; font-size: 15px; color: #aab; }
+  h2 { padding: 0 16px; font-size: 21px; margin: 18px 0 6px; }
   .row { display: flex; align-items: center; gap: 8px; margin: 8px 16px; }
-  .play { flex: 1; text-align: left; font-size: 20px; padding: 16px; border-radius: 10px;
-          border: none; background: #2e4a70; color: #fff; }
+  .play { flex: 1; text-align: left; font-size: 19px; padding: 14px; border-radius: 10px;
+          border: none; background: #2e4a70; color: #fff; font-family: inherit; }
   .play.on { background: #2f8f5b; }
-  .small { font-size: 14px; color: #ccc; display: block; }
-  .icon { font-size: 22px; padding: 14px; border-radius: 10px; border: none; }
-  #q { width: 100%; box-sizing: border-box; font-size: 20px; padding: 12px; border-radius: 8px; border: none; }
-  #searchbox { padding: 0 16px; }
+  .play.web { background: #3a3f55; }
+  .small { font-size: 13px; color: #ccd; display: block; margin-top: 2px; }
+  .icon { font-size: 21px; padding: 12px; border-radius: 10px; border: none; text-decoration: none;
+          background: #dde; color: #000; }
+  .hidden { display: none; }
+  p.note { padding: 0 16px; color: #ccd; }
 </style>
 </head>
 <body>
 <header>
   <div id="now">Tap a station to play</div>
-  <button id="stop">⏹ Stop</button>
+  <div class="bar">
+    <button id="prev">⏮</button>
+    <button id="stop">⏹ Stop</button>
+    <button id="next">⏭</button>
+  </div>
+  <input id="q" placeholder="Filter or search stations…" enterkeyhint="search">
+  <div id="hint">Typing filters the list below. Press Enter to find new stations online.</div>
 </header>
 
-<h2>Favourites</h2>
-<div id="favs"></div>
-
-<h2>Find new stations</h2>
-<div id="searchbox">
-  <input id="q" placeholder="Name, genre or country…" enterkeyhint="search">
-</div>
 <div id="results"></div>
+<div id="lists"><p class="note">Loading stations…</p></div>
 
 <audio id="player" preload="none"></audio>
 
 <script>
-// ===== EDIT FAVORITE STATIONS HERE =====
-const FAVOURITES = [
-  { name: "BBC World Service" },
-  { name: "Classic FM" },
-  // { name: "My Station", url: "https://example.com/stream.mp3" },
-];
-// ====================================
-
-const SERVERS = ["de1", "nl1", "at1"].map(s => `https://${s}.api.radio-browser.info`);
+// Station list lives in stations.csv (columns: Category, Name, Type, URL).
+// Type: S1, S2, S3… = stream links tried in order. WS = website link. Sx = stream that may not play on Android.
+const RB = ["de1", "nl1", "at1"].map(s => `https://${s}.api.radio-browser.info`);
+const HLS_JS = "https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js";
 const player = document.getElementById("player");
 const now = document.getElementById("now");
-let favList = [];   // resolved favourites
-let current = -1;   // index in favList
+let categories = [];   // [{name, stations:[{name, streams:[], sites:[]}]}]
+let queue = [];        // playable stations for next/previous (Favourites + saved)
+let current = null;    // station object now playing
+let attempt = null;    // {station, urls, i}
+let hls = null;
 
-async function api(path) {
-  for (const s of SERVERS) {
-    try {
-      const r = await fetch(s + path);
-      if (r.ok) return await r.json();
-    } catch (e) {}
+/* ---------- CSV ---------- */
+function parseCSV(text) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { f += '"'; i++; }
+      else if (c === '"') q = false;
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(f); f = ""; if (row.some(x => x.trim())) rows.push(row); row = [];
+    } else f += c;
   }
-  return [];
+  row.push(f); if (row.some(x => x.trim())) rows.push(row);
+  return rows;
 }
 
-function usable(st) {
-  return st.url_resolved && st.url_resolved.startsWith("https") &&
-         /mp3|aac/i.test(st.codec || "mp3");
-}
-
-async function lookup(name) {
-  const cached = localStorage.getItem("st:" + name);
-  if (cached) return JSON.parse(cached);
-  const list = await api(`/json/stations/byname/${encodeURIComponent(name)}?hidebroken=true&order=clickcount&reverse=true&limit=20`);
-  const st = list.find(usable);
-  if (!st) return null;
-  const found = { name, url: st.url_resolved, bitrate: st.bitrate };
-  localStorage.setItem("st:" + name, JSON.stringify(found));
-  return found;
-}
-
-function saved() { return JSON.parse(localStorage.getItem("savedFavs") || "[]"); }
-
-async function loadFavs() {
-  const all = [...FAVOURITES, ...saved()];
-  favList = [];
-  for (const f of all) {
-    const st = f.url ? f : await lookup(f.name);
-    favList.push(st || { name: f.name, url: null });
+function buildCategories(rows) {
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  const col = n => head.indexOf(n);
+  const cats = new Map();
+  for (const r of rows) {
+    const cat = (r[col("category")] || "Other").trim();
+    const name = (r[col("name")] || "").trim();
+    const type = (r[col("type")] || "").trim().toUpperCase();
+    const url = (r[col("url")] || "").trim().replace(/^"|"$/g, "");
+    if (!name || !url) continue;
+    if (!cats.has(cat)) cats.set(cat, new Map());
+    const st = cats.get(cat);
+    if (!st.has(name)) st.set(name, { name, category: cat, streams: [], sites: [] });
+    const s = st.get(name);
+    if (type.startsWith("WS")) s.sites.push(url);
+    else s.streams.push({ url, type });
   }
-  drawFavs();
+  return [...cats].map(([name, st]) => ({ name, stations: [...st.values()] }));
 }
 
-function drawFavs() {
-  const box = document.getElementById("favs");
+/* ---------- Saved (starred) stations ---------- */
+function saved() {
+  try { return JSON.parse(localStorage.getItem("savedFavs") || "[]"); } catch (e) { return []; }
+}
+function setSaved(list) {
+  try { localStorage.setItem("savedFavs", JSON.stringify(list)); } catch (e) {}
+}
+
+/* ---------- Drawing ---------- */
+function stationRow(st, opts = {}) {
+  const row = document.createElement("div");
+  row.className = "row";
+  row.dataset.search = (st.name + " " + (st.category || "")).toLowerCase();
+  const b = document.createElement("button");
+  const playable = st.streams.length > 0;
+  b.className = "play" + (playable ? "" : " web") + (current === st ? " on" : "");
+  let info = playable
+    ? (st.streams.length > 1 ? `${st.streams.length} links, backups tried automatically` : (opts.info || ""))
+    : "Website only, opens in browser";
+  if (playable && st.streams.every(s => s.type === "SX")) info = "May not play on Android";
+  b.innerHTML = `${escapeHtml(st.name)}<span class="small">${escapeHtml(info)}</span>`;
+  b.onclick = () => playable ? playStation(st) : window.open(st.sites[0], "_blank");
+  row.appendChild(b);
+  if (playable && st.sites.length) {
+    const a = document.createElement("a");
+    a.className = "icon"; a.textContent = "🌐"; a.href = st.sites[0]; a.target = "_blank";
+    a.title = "Station website";
+    row.appendChild(a);
+  }
+  if (opts.extra) row.appendChild(opts.extra);
+  st._btn = b;
+  return row;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function draw() {
+  const box = document.getElementById("lists");
   box.innerHTML = "";
-  favList.forEach((st, i) => {
-    const row = document.createElement("div");
-    row.className = "row";
-    const b = document.createElement("button");
-    b.className = "play" + (i === current ? " on" : "");
-    b.innerHTML = st.name + `<span class="small">${st.url ? (st.bitrate ? st.bitrate + " kbps" : "") : "Not found – try search"}</span>`;
-    b.onclick = () => playFav(i);
-    row.appendChild(b);
-    box.appendChild(row);
+  const mine = saved().map(s => ({ name: s.name, category: "Saved", streams: [{ url: s.url, type: "S1" }], sites: [] }));
+  const all = [...categories];
+  const favIdx = all.findIndex(c => c.name.toLowerCase() === "favourites");
+  const fav = favIdx >= 0 ? all.splice(favIdx, 1)[0] : { name: "Favourites", stations: [] };
+  const sections = [fav];
+  if (mine.length) sections.push({ name: "Saved from search", stations: mine, removable: true });
+  sections.push(...all);
+
+  queue = [...fav.stations, ...mine].filter(s => s.streams.length);
+
+  sections.forEach((cat, idx) => {
+    const d = document.createElement("details");
+    d.open = idx === 0 || (cat.removable === true);
+    d.innerHTML = `<summary>${escapeHtml(cat.name)} <span class="count">(${cat.stations.length})</span></summary>`;
+    cat.stations.forEach((st, i) => {
+      let extra = null;
+      if (cat.removable) {
+        extra = document.createElement("button");
+        extra.className = "icon"; extra.textContent = "✖"; extra.title = "Remove";
+        extra.onclick = () => { const s = saved(); s.splice(i, 1); setSaved(s); draw(); };
+      }
+      d.appendChild(stationRow(st, { extra }));
+    });
+    box.appendChild(d);
+  });
+  applyFilter();
+}
+
+function applyFilter() {
+  const term = document.getElementById("q").value.trim().toLowerCase();
+  document.querySelectorAll("#lists details").forEach(d => {
+    let shown = 0;
+    d.querySelectorAll(".row").forEach(r => {
+      const hit = !term || r.dataset.search.includes(term);
+      r.classList.toggle("hidden", !hit); if (hit) shown++;
+    });
+    d.classList.toggle("hidden", term && !shown);
+    if (term) d.open = shown > 0;
   });
 }
 
-function playStream(name, url) {
-  player.src = url;
-  player.play().then(() => {
-    now.textContent = "▶ " + name;
-  }).catch(() => { now.textContent = "Couldn't play " + name; });
+/* ---------- Playback with automatic fallback ---------- */
+function candidateUrls(st) {
+  const urls = [];
+  for (const s of st.streams) {
+    if (s.url.startsWith("http://")) urls.push("https://" + s.url.slice(7)); // secure version first
+    urls.push(s.url);
+  }
+  return [...new Set(urls)];
+}
+
+function loadHlsJs() {
+  return new Promise((ok, fail) => {
+    if (window.Hls) return ok();
+    const sc = document.createElement("script");
+    sc.src = HLS_JS; sc.onload = ok; sc.onerror = fail;
+    document.head.appendChild(sc);
+  });
+}
+
+function playStation(st) {
+  current = st;
+  attempt = { station: st, urls: candidateUrls(st), i: 0 };
+  document.querySelectorAll(".play.on").forEach(b => b.classList.remove("on"));
+  if (st._btn) st._btn.classList.add("on");
   if ("mediaSession" in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: "Internet Radio" });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: st.name, artist: "Internet Radio" });
+  }
+  tryNext();
+}
+
+async function tryNext() {
+  const a = attempt;
+  if (!a) return;
+  if (a.i >= a.urls.length) {
+    now.textContent = "Couldn't play " + a.station.name + " (all links failed)";
+    return;
+  }
+  const url = a.urls[a.i++];
+  now.textContent = "Connecting to " + a.station.name + "…";
+  if (hls) { hls.destroy(); hls = null; }
+  const isHls = /\.m3u8(\?|$)/i.test(url);
+  try {
+    if (isHls && !player.canPlayType("application/vnd.apple.mpegurl")) {
+      await loadHlsJs();
+      if (a !== attempt) return;
+      hls = new Hls();
+      hls.on(Hls.Events.ERROR, (e, data) => { if (data.fatal && a === attempt) tryNext(); });
+      hls.loadSource(url);
+      hls.attachMedia(player);
+    } else {
+      player.src = url;
+    }
+    await player.play();
+    if (a === attempt) now.textContent = "▶ " + a.station.name;
+  } catch (e) {
+    if (a === attempt) tryNext();
   }
 }
 
-function playFav(i) {
-  const st = favList[i];
-  if (!st || !st.url) return;
-  current = i;
-  playStream(st.name, st.url);
-  drawFavs();
-}
+player.addEventListener("error", () => { if (attempt && player.src) tryNext(); });
 
 function step(d) {
-  if (!favList.length) return;
-  let i = current;
-  for (let n = 0; n < favList.length; n++) {
-    i = (i + d + favList.length) % favList.length;
-    if (favList[i].url) return playFav(i);
-  }
+  if (!queue.length) return;
+  let i = queue.indexOf(current);
+  i = i < 0 ? (d > 0 ? 0 : queue.length - 1) : (i + d + queue.length) % queue.length;
+  playStation(queue[i]);
 }
 
-document.getElementById("stop").onclick = () => {
+function stop() {
+  attempt = null; current = null;
+  if (hls) { hls.destroy(); hls = null; }
   player.pause(); player.removeAttribute("src"); player.load();
-  now.textContent = "Stopped"; current = -1; drawFavs();
-};
+  now.textContent = "Stopped";
+  document.querySelectorAll(".play.on").forEach(b => b.classList.remove("on"));
+}
+
+document.getElementById("stop").onclick = stop;
+document.getElementById("next").onclick = () => step(1);
+document.getElementById("prev").onclick = () => step(-1);
 
 if ("mediaSession" in navigator) {
   navigator.mediaSession.setActionHandler("play", () => player.play());
@@ -146,44 +271,57 @@ if ("mediaSession" in navigator) {
   navigator.mediaSession.setActionHandler("previoustrack", () => step(-1));
 }
 
+/* ---------- Search for new stations (Radio Browser) ---------- */
+async function api(path) {
+  for (const s of RB) {
+    try { const r = await fetch(s + path); if (r.ok) return await r.json(); } catch (e) {}
+  }
+  return [];
+}
+
+function usable(st) {
+  return st.url_resolved && st.url_resolved.startsWith("https") && /mp3|aac/i.test(st.codec || "mp3");
+}
+
 async function search(q) {
   const box = document.getElementById("results");
-  box.innerHTML = "<p style='padding:0 16px'>Searching…</p>";
+  box.innerHTML = "<h2>Online results</h2><p class='note'>Searching…</p>";
   const [byName, byTag] = await Promise.all([
     api(`/json/stations/search?name=${encodeURIComponent(q)}&hidebroken=true&order=clickcount&reverse=true&limit=40`),
     api(`/json/stations/search?tag=${encodeURIComponent(q)}&hidebroken=true&order=clickcount&reverse=true&limit=40`)
   ]);
   const seen = new Set();
   const list = [...byName, ...byTag].filter(s => usable(s) && !seen.has(s.stationuuid) && seen.add(s.stationuuid));
-  box.innerHTML = list.length ? "" : "<p style='padding:0 16px'>No stations found.</p>";
-  list.slice(0, 40).forEach(st => {
-    const row = document.createElement("div");
-    row.className = "row";
-    const b = document.createElement("button");
-    b.className = "play";
-    b.innerHTML = st.name + `<span class="small">${st.country || ""} · ${st.bitrate || "?"} kbps · ${st.codec}</span>`;
-    b.onclick = () => { current = -1; drawFavs(); playStream(st.name, st.url_resolved); };
+  box.innerHTML = `<h2>Online results <button class="icon" id="closeRes" style="font-size:15px;padding:6px 10px">Close</button></h2>`;
+  document.getElementById("closeRes").onclick = () => { box.innerHTML = ""; };
+  if (!list.length) box.innerHTML += "<p class='note'>No stations found.</p>";
+  list.slice(0, 40).forEach(r => {
+    const st = { name: r.name.trim(), category: "Search", streams: [{ url: r.url_resolved, type: "S1" }], sites: r.homepage ? [r.homepage] : [] };
     const star = document.createElement("button");
-    star.className = "icon"; star.textContent = "⭐";
+    star.className = "icon"; star.textContent = "⭐"; star.title = "Save to my list";
     star.onclick = () => {
       const s = saved();
-      s.push({ name: st.name, url: st.url_resolved, bitrate: st.bitrate });
-      localStorage.setItem("savedFavs", JSON.stringify(s));
-      loadFavs(); star.textContent = "✔";
+      if (!s.some(x => x.url === r.url_resolved)) s.push({ name: st.name, url: r.url_resolved });
+      setSaved(s); star.textContent = "✔"; draw();
     };
-    const link = document.createElement("button");
-    link.className = "icon"; link.textContent = "🔗";
-    link.onclick = () => { navigator.clipboard.writeText(st.url_resolved); link.textContent = "✔"; };
-    row.append(b, star, link);
-    box.appendChild(row);
+    box.appendChild(stationRow(st, { info: `${r.country || ""} · ${r.bitrate || "?"} kbps · ${r.codec}`, extra: star }));
   });
 }
 
-document.getElementById("q").addEventListener("keydown", e => {
-  if (e.key === "Enter" && e.target.value.trim()) search(e.target.value.trim());
+const qBox = document.getElementById("q");
+qBox.addEventListener("input", applyFilter);
+qBox.addEventListener("keydown", e => {
+  if (e.key === "Enter" && qBox.value.trim()) { qBox.blur(); search(qBox.value.trim()); }
 });
 
-loadFavs();
+/* ---------- Start ---------- */
+fetch("stations.csv", { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(t => { categories = buildCategories(parseCSV(t)); draw(); })
+  .catch(() => {
+    draw();
+    document.getElementById("lists").insertAdjacentHTML("afterbegin", "<p class='note'>Couldn't load stations.csv. Search still works.</p>");
+  });
 </script>
 </body>
 </html>
