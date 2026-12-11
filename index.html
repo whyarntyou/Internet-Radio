@@ -11,11 +11,18 @@
          background: #1b2a41; color: #fff; font-size: 20px; }
   header { padding: 12px 16px; background: #0f1a2b; position: sticky; top: 0; z-index: 5; }
   #now { font-size: 18px; color: #9fd3ff; min-height: 24px; }
-  .bar { display: flex; gap: 8px; margin-top: 8px; }
-  .bar button { font-size: 18px; padding: 10px 14px; border-radius: 8px; border: none; }
-  #q { width: 100%; box-sizing: border-box; font-size: 19px; padding: 10px; border-radius: 8px;
-       border: none; margin-top: 8px; }
-  #hint { font-size: 13px; color: #aab; margin-top: 4px; }
+  .bar { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+  .bar button { font-size: 18px; padding: 10px 12px; border-radius: 8px; border: none; flex: none; }
+  #q { flex: 1; min-width: 0; box-sizing: border-box; font-size: 18px; padding: 10px; border-radius: 8px;
+       border: none; font-family: inherit; }
+  #fs { display: none; }
+  @media (orientation: landscape) and (max-height: 500px) {
+    header { padding: 6px 16px; display: flex; align-items: center; gap: 12px; }
+    #now { flex: 0 1 35%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar { flex: 1; margin-top: 0; }
+    #fs { display: inline-block; }
+    summary { padding: 10px 16px; }
+  }
   details { margin: 6px 0; border-bottom: 1px solid #2a3d5c; }
   summary { padding: 14px 16px; font-size: 21px; font-weight: 600; cursor: pointer; }
   summary .count { font-weight: 400; font-size: 15px; color: #aab; }
@@ -36,12 +43,12 @@
 <header>
   <div id="now">Tap a station to play</div>
   <div class="bar">
-    <button id="prev">⏮</button>
-    <button id="stop">⏹ Stop</button>
-    <button id="next">⏭</button>
+    <button id="prev" title="Previous favourite">⏮</button>
+    <button id="stop" title="Stop">⏹</button>
+    <button id="next" title="Next favourite">⏭</button>
+    <input id="q" placeholder="Filter, or Enter to search…" enterkeyhint="search">
+    <button id="fs" title="Full screen">⛶</button>
   </div>
-  <input id="q" placeholder="Filter or search stations…" enterkeyhint="search">
-  <div id="hint">Typing filters the list below. Press Enter to find new stations online.</div>
 </header>
 
 <div id="results"></div>
@@ -122,6 +129,7 @@ function stationRow(st, opts = {}) {
     ? (st.streams.length > 1 ? `${st.streams.length} links, backups tried automatically` : (opts.info || ""))
     : "Website only, opens in browser";
   if (playable && st.streams.every(s => s.type === "SX")) info = "May not play on Android";
+  else if (playable && st.streams.every(s => s.url.startsWith("http://"))) info = "Older link, may not play";
   b.innerHTML = `${escapeHtml(st.name)}<span class="small">${escapeHtml(info)}</span>`;
   b.onclick = () => playable ? playStation(st) : window.open(st.sites[0], "_blank");
   row.appendChild(b);
@@ -313,6 +321,25 @@ qBox.addEventListener("input", applyFilter);
 qBox.addEventListener("keydown", e => {
   if (e.key === "Enter" && qBox.value.trim()) { qBox.blur(); search(qBox.value.trim()); }
 });
+
+/* ---------- Full screen when the phone is turned sideways ---------- */
+const landscape = () => window.matchMedia("(orientation: landscape)").matches;
+const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+function goFull() {
+  const el = document.documentElement;
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (req && !isFull()) { try { const p = req.call(el, { navigationUI: "hide" }); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+}
+function leaveFull() {
+  const ex = document.exitFullscreen || document.webkitExitFullscreen;
+  if (ex && isFull()) { try { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+}
+// Browsers only allow full screen after a tap, so: turn sideways, and the first tap goes full screen.
+document.addEventListener("click", () => { if (landscape()) goFull(); }, true);
+window.matchMedia("(orientation: landscape)").addEventListener("change", e => {
+  if (e.matches) goFull(); else leaveFull();
+});
+document.getElementById("fs").onclick = () => isFull() ? leaveFull() : goFull();
 
 /* ---------- Start ---------- */
 fetch("stations.csv", { cache: "no-cache" })

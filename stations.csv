@@ -1,9 +1,9 @@
 Category,Name,Type,URL
-Favourites,CNN,S1,https://tunein.cdnstream1.com/2868_96.mp3?aw_0_1st.playerid=LogitechSqueeze&aw_0_1st.skey=1708382177&aw_0_1st.abtest=&partnerId=LogitechSqueeze&aw_0_1st.stationId=s20407&aw_0_1st.premium=false&source=TuneIn&aw_0_1st.platform=tunein&aw_0_1st.genre_id=g3124&aw_0_1st.class=talk&aw_0_1st.ads_partner_alias=ce.LogitechSqueezebox&aw_0_azn.planguage=en
+Favourites,CNN,S1,https://tunein.cdnstream1.com/2868_96.mp3
 Favourites,LBC London,S1,https://icecast.thisisdax.com/LBCLondon
 Favourites,CBC Radio 1,S1,https://26183.live.streamtheworld.com/CBOFM_CBC.mp3
-Favourites,CFRA Ottawa,S1,https://playerservices.streamtheworld.com/api/livestream-redirect/CFRAAM.mp3?DIST=TuneIn&TGT=TuneIn&maxServers=2&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTY4MTkyNjMxNSwiaXNzIjoidGlzcnYifQ.HvcMRSu_4QMZebfDgxu79FFuBB9Uh-HZRIhP-XUgEQk
-Favourites,CFRB Toronto,S1,https://26433.live.streamtheworld.com/CFRBAM.mp3?DIST=TuneIn&TGT=TuneIn&maxServers=2&gdpr=0&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTc1NTM2ODkyMywiaXNzIjoidGlzcnYifQ.IPewBhG06DW-MytdzB46VZCFGQ2J8ILU6YrxZmwMA9o
+Favourites,CFRA Ottawa,S1,https://playerservices.streamtheworld.com/api/livestream-redirect/CFRAAM.mp3
+Favourites,CFRB Toronto,S1,https://26433.live.streamtheworld.com/CFRBAM.mp3
 Favourites,CJAD Montreal,S1,https://26113.live.streamtheworld.com/CJADAM.mp3
 Favourites,BBC World Service News,S1,https://stream.live.vc.bbcmedia.co.uk/bbc_world_service
 Favourites,BBC 5 Live,S1,https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/cfs/bbc_radio_five_live.m3u8
@@ -13,19 +13,19 @@ Favourites,Newstalk Dublin Ireland,S1,https://edgex.audioxi.com/NT
 Favourites,ABC News USA,S1,https://tunein.cdnstream1.com/4424_96.mp3
 Favourites,MSNBC,S1,https://tunein.cdnstream1.com/3511_96.mp3
 Favourites,Fox News Radio,S1,https://14943.live.streamtheworld.com/KTELAM.mp3
-Favourites,Fox News Talk,S1,https://tunein.cdnstream1.com/2869_96.mp3?aw_0_1st.playerid=LogitechSqueeze&aw_0_1st.skey=1756678995&lat=45.3677&lon=-75.7357&aw_0_1st.abtest=&partnerId=LogitechSqueeze&aw_0_1st.stationId=s20431&aw_0_1st.premium=false&source=TuneIn&us_privacy=1YNY&aw_0_1st.platform=tunein&aw_0_1st.genre_id=g237&aw_0_1st.class=talk&aw_0_1st.ads_partner_alias=ce.LogitechSqueezebox&aw_0_azn.planguage=en&aw_0_1st.is_ondemand=false&aw_0_1st.topicId=na&aw_0_1st.programId=p4668464&aw_0_1st.affiliateIds=a38366%2ca39100%2ca40075%2ca39163&aw_0_1st.bandId=16
+Favourites,Fox News Talk,S1,https://tunein.cdnstream1.com/2869_96.mp3
 Favourites,Talksport,S1,https://radio.talksport.com/stream
-Favourites,Talk Radio Europe,S1,https://playerservices.streamtheworld.com/api/livestream-redirect/TALK_RADIO_EUROPE.mp3?DIST=TuneIn&TGT=TuneIn&maxServers=2&gdpr=0&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTc5MDkwMTAxNSwiaXNzIjoidGlzcnYifQ.Hp_LvUIK-gJUExPhuE_v8SIIylzy03ZQ6v02ClIVTIg
+Favourites,Talk Radio Europe,S1,https://playerservices.streamtheworld.com/api/livestream-redirect/TALK_RADIO_EUROPE.mp3
 Favourites,Ottawa TSN 1200,S1,https://18073.live.streamtheworld.com/CFGOAM.mp3
 News-Talk,CTV News,WS,https://www.iheart.com/live/ctv-news-7798
 News-Talk,Al Jazeera,WS,https://listen.aljazeera.com/english/livestream?utm_source=AJE_website&utm_medium=livestream
 News-Talk,Australia - ABC News,WS,https://www.abc.net.au/listen/news
-News-Talk,Radio New Zealand,Sx,http://radionz-ice.streamguys.com/national.mp3
+News-Talk,Radio New Zealand,S1,https://radionz.streamguys1.com/national/national/national/national-mainstream/chunks.m3u8
 News-Talk,ABC News USA,S1,https://tunein.cdnstream1.com/4424_96.mp3
-News-Talk,ABC News USA,S2,"https://tunein.cdnstream1.com/4424_96.mp3?aw_0_1st.playerid=LogitechSqueeze&aw_0_1st.skey=1774658784&lat=45.3677&lon=-75.7357&aw_0_1st.abtest=&partnerId=LogitechSqueeze&aw_0_1st.stationId=s150918&aw_0_1st.premium=false&source=TuneIn&aw_0_1st.platform=tunein&aw_0_1st.genre_id=g3124&aw_0_1st.class=talk&aw_0_1st.ads_partner_alias=ce.LogitechSqueezebox&aw_0_azn.planguage=[iv,+en]&aw_0_1st.is_ondemand=false&aw_0_1st.topicId=na&aw_0_1st.affiliateIds=a38453,a39100&aw_0_1st.bandId=16&delivery=1"
+News-Talk,ABC News USA,S2,https://tunein.cdnstream1.com/4424_96.mp3
 News-Talk,BBC World Americas,S1,https://stream.live.vc.bbcmedia.co.uk/bbc_world_service_americas
 News-Talk,BBC World Americas,WS,https://vtuner.com/setupapp/guide/asp/BrowseStations/dynampls.asp?id=41610&k=8497d3d24d4b1839ee0472165e1dd1fc20c88a81748f2e6c884dda11f3818a15
-News-Talk,BBC World News,S1,http://stream.live.vc.bbcmedia.co.uk/bbc_world_service
+News-Talk,BBC World News,S1,https://stream.live.vc.bbcmedia.co.uk/bbc_world_service
 News-Talk,BBC World News,WS,https://www.bbc.co.uk/sounds/play/live:bbc_world_service
 News-Talk,BBC World UK,WS,https://www.radio-uk.co.uk/bbc-world-service
 News-Talk,BBC 5 Live,S1,"https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/cfs/bbc_radio_five_live.m3u8"")"
@@ -39,98 +39,98 @@ News-Talk,CBC Radio 1,WS,https://www.cbc.ca/listen/live-radio
 News-Talk,CBC World Report,WS,https://www.cbc.ca/listen/live-radio/1-10-cbc-news-world-report
 News-Talk,CBC World This Hour,WS,https://www.cbc.ca/listen/live-radio/1-9-cbc-news-the-world-this-hour
 News-Talk,CBC World This Hour,WS,https://ca.radio.net/podcast/cbc-news-the-world-this-hour
-News-Talk,CFRA,S1,https://playerservices.streamtheworld.com/api/livestream-redirect/CFRAAM.mp3?DIST=TuneIn&TGT=TuneIn&maxServers=2&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTY4MTkyNjMxNSwiaXNzIjoidGlzcnYifQ.HvcMRSu_4QMZebfDgxu79FFuBB9Uh-HZRIhP-XUgEQk
+News-Talk,CFRA,S1,https://playerservices.streamtheworld.com/api/livestream-redirect/CFRAAM.mp3
 News-Talk,CFRA,S2,https://26373.live.streamtheworld.com/CFRAAM.mp3
 News-Talk,CFRA,S3,https://18003.live.streamtheworld.com/CFRAAM.mp3
 News-Talk,CFRA,WS,https://www.iheart.com/live/580-cfra-7500/
 News-Talk,CNBC,WS,https://radiostationusa.fm/online/cnbc
-News-Talk,CNN,S1,https://tunein.cdnstream1.com/2868_96.mp3?aw_0_1st.playerid=LogitechSqueeze&aw_0_1st.skey=1708382177&aw_0_1st.abtest=&partnerId=LogitechSqueeze&aw_0_1st.stationId=s20407&aw_0_1st.premium=false&source=TuneIn&aw_0_1st.platform=tunein&aw_0_1st.genre_id=g3124&aw_0_1st.class=talk&aw_0_1st.ads_partner_alias=ce.LogitechSqueezebox&aw_0_azn.planguage=en
-News-Talk,CNN,S2,https://tunein.cdnstream1.com/2868_96.mp3?aw_0_1st.playerid=LogitechSqueeze&aw_0_1st.skey=1717263345&aw_0_1st.abtest=&partnerId=LogitechSqueeze&aw_0_1st.stationId=s20407&aw_0_1st.premium=false&source=TuneIn&aw_0_1st.platform=tunein&aw_0_1st.genre_id=g3124&aw_0_1st.class=talk&aw_0_1st.ads_partner_alias=ce.LogitechSqueezebox&aw_0_azn.planguage=en
-News-Talk,CNN,S3,https://tunein.cdnstream1.com/2868_96.mp3?aw_0_1st.playerid=LogitechSqueeze&aw_0_1st.skey=1717776904&aw_0_1st.abtest=&partnerId=LogitechSqueeze&aw_0_1st.stationId=s20407&aw_0_1st.premium=false&source=TuneIn&aw_0_1st.platform=tunein&aw_0_1st.genre_id=g3124&aw_0_1st.class=talk&aw_0_1st.ads_partner_alias=ce.LogitechSqueezebox&aw_0_azn.planguage=en
+News-Talk,CNN,S1,https://tunein.cdnstream1.com/2868_96.mp3
+News-Talk,CNN,S2,https://tunein.cdnstream1.com/2868_96.mp3
+News-Talk,CNN,S3,https://tunein.cdnstream1.com/2868_96.mp3
 News-Talk,Fox News Radio,WS,https://www.cnn.com/audio
-News-Talk,CNN International,S1,https://tunein.cdnstream1.com/2868_96.mp3?aw_0_1st.skey=1708042139&aw_0_1st.abtest=&aw_0_1st.stationId=s20407&aw_0_1st.premium=false&source=TuneIn&aw_0_1st.platform=tunein&aw_0_1st.genre_id=g3124&aw_0_1st.class=talk&aw_0_1st.ads_partner_alias=ce.Other&aw_0_azn.planguage=en
+News-Talk,CNN International,S1,https://tunein.cdnstream1.com/2868_96.mp3
 News-Talk,CNN International,WS,https://tunein.com/radio/CNN-International-s292162/
 News-Talk,Fox News Radio,S1,https://14943.live.streamtheworld.com/KTELAM.mp3
 News-Talk,Fox News Radio,WS,https://www.talkstreamlive.com/program/fox_news_radio
-News-Talk,Fox News Talk,S1,https://tunein.cdnstream1.com/2869_96.mp3?aw_0_1st.playerid=LogitechSqueeze&aw_0_1st.skey=1756678995&lat=45.3677&lon=-75.7357&aw_0_1st.abtest=&partnerId=LogitechSqueeze&aw_0_1st.stationId=s20431&aw_0_1st.premium=false&source=TuneIn&us_privacy=1YNY&aw_0_1st.platform=tunein&aw_0_1st.genre_id=g237&aw_0_1st.class=talk&aw_0_1st.ads_partner_alias=ce.LogitechSqueezebox&aw_0_azn.planguage=en&aw_0_1st.is_ondemand=false&aw_0_1st.topicId=na&aw_0_1st.programId=p4668464&aw_0_1st.affiliateIds=a38366%2ca39100%2ca40075%2ca39163&aw_0_1st.bandId=16
+News-Talk,Fox News Talk,S1,https://tunein.cdnstream1.com/2869_96.mp3
 News-Talk,MSNBC,S1,https://tunein.cdnstream1.com/3511_96.mp3
 News-Talk,MSNBC,WS,https://www.radio.net/s/msnbc
-Alberta - BC,Calgary - CHQR,S1,http://corus.leanstream.co/CHQRAM-MP3
+Alberta - BC,Calgary - CHQR,S1,https://corus.leanstream.co/CHQRAM-MP3
 Alberta - BC,Calgary - CHQR,WS,https://globalnews.ca/radio/qrcalgary/player/
-Alberta - BC,Edmonton - CHED,S1,http://corus.leanstream.co/CHEDAM-MP3
+Alberta - BC,Edmonton - CHED,S1,https://corus.leanstream.co/CHEDAM-MP3
 Alberta - BC,Edmonton - CHED,WS,https://globalnews.ca/radio/880ched/
 Alberta - BC,Edmonton - SONiC 102.9 (AI 12am-2am),S1,https://injector.simplecastaudio.com/6be34264-2a52-42bf-940d-03bae7dc1526/episodes/12f9c3b0-55f3-4924-812f-1dc53f94c746/audio/128/default.mp3?aid=rss_feed&awCollectionId=6be34264-2a52-42bf-940d-03bae7dc1526&awEpisodeId=12f9c3b0-55f3-4924-812f-1dc53f94c746&feed=OeSnZnkP
 Alberta - BC,Edmonton - SONiC 102.9 (AI 12am-2am),WS,https://tunein.com/radio/SONiC-1029-s68445/
-Alberta - BC,Vancouver  - CKNW,S1,http://corus.leanstream.co/CKNWAM-MP3?tunein
+Alberta - BC,Vancouver  - CKNW,S1,https://corus.leanstream.co/CKNWAM-MP3?tunein
 Alberta - BC,Vancouver  - CKNW,WS,http://www.cknw.com/
 Ontario - Ottawa,CBC Radio One,S1,https://26283.live.streamtheworld.com/CBOFM_CBC.mp3
 Ontario - Ottawa,CBC Radio One,WS,https://www.cbc.ca/listen/live-radio
 Ontario - Ottawa,CBC World This hour,WS,https://www.cbc.ca/listen/live-radio/1-9-cbc-news-the-world-this-hour
 Ontario - Ottawa,CBC World This hour,WS,https://ca.radio.net/podcast/cbc-news-the-world-this-hour
-Ontario - Ottawa,CFRA 580,S1,https://playerservices.streamtheworld.com/api/livestream-redirect/CFRAAM.mp3?DIST=TuneIn&TGT=TuneIn&maxServers=2&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTY4MTkyNjMxNSwiaXNzIjoidGlzcnYifQ.HvcMRSu_4QMZebfDgxu79FFuBB9Uh-HZRIhP-XUgEQk
+Ontario - Ottawa,CFRA 580,S1,https://playerservices.streamtheworld.com/api/livestream-redirect/CFRAAM.mp3
 Ontario - Ottawa,CFRA 580,WS,https://www.iheartradio.ca/580-cfra
-Ontario - Ottawa,Move 100.3,S1,https://19293.live.streamtheworld.com:443/CJMJFM_SC?TGT=TuneIn&DIST=TuneIn&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTc1NTM2OTI3MCwiaXNzIjoidGlzcnYifQ.DQ9nx4y2jJ7Z5EPbWC3afmPbyVlz3dlMXQwQSgoFw04&gdpr=0
+Ontario - Ottawa,Move 100.3,S1,https://playerservices.streamtheworld.com/api/livestream-redirect/CJMJFM.mp3
 Ontario - Ottawa,Move 100.3,WS,https://www.iheartradio.ca/move/ottawa
 Ontario - Ottawa,Lite 98.5,WS,https://lite985.ca/
 Ontario - Ottawa,TSN 1200,S1,https://18073.live.streamtheworld.com/CFGOAM.mp3
 Ontario - Ottawa,TSN 1200,WS,https://www.iheart.com/live/tsn-1200-7503/
 Ontario - Renfrew,Valley Heritage Radio 98.7,Sx,http://178.obj.netromedia.com:8000/6
 Ontario - Renfrew,Valley Heritage Radio 98.7,WS,https://www.valleyheritageradio.ca/listen-live
-Ontario - Toronto,CFRB News Talk 1010,S1,https://26433.live.streamtheworld.com/CFRBAM.mp3?DIST=TuneIn&TGT=TuneIn&maxServers=2&gdpr=0&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTc1NTM2ODkyMywiaXNzIjoidGlzcnYifQ.IPewBhG06DW-MytdzB46VZCFGQ2J8ILU6YrxZmwMA9o
+Ontario - Toronto,CFRB News Talk 1010,S1,https://26433.live.streamtheworld.com/CFRBAM.mp3
 Ontario - Toronto,CFRB News Talk 1010,WS,https://www.iheartradio.ca/newstalk-1010
-Ontario - Toronto,640 Global News,S1,https://corus.leanstream.co/CFIQAM-MP3?DIST=TuneIn&TGT=TuneIn&maxServers=2&gdpr=0&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTc1NTM2ODY5MCwiaXNzIjoidGlzcnYifQ.x622FdqsiXhM-esvPKwV5Co6NxjnhUPLEw82FH429Rs
+Ontario - Toronto,640 Global News,S1,https://corus.leanstream.co/CFIQAM-MP3
 Ontario - Toronto,640 Global News,WS,https://globalnews.ca/radio/640toronto/player/
 Ontario - Toronto,680 News,WS,https://player.680news.com/
-Quebec - Montreal,CJAD 800,S1,https://26283.live.streamtheworld.com:443/CJADAM_SC?TGT=TuneIn&DIST=TuneIn&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTc1NTM2ODExNCwiaXNzIjoidGlzcnYifQ.B4ZFgQ0wkp-GoPT2SUh7xftjA_V3voARkmFe33K2jP4&gdpr=0
+Quebec - Montreal,CJAD 800,S1,https://playerservices.streamtheworld.com/api/livestream-redirect/CJADAM.mp3
 Quebec - Montreal,CJAD 800,WS,https://www.iheartradio.ca/cjad
 Quebec - Montreal,TSN 690,S1,https://18003.live.streamtheworld.com/CKGMAM.mp3
 Australia,ABC Radio Australia,WS,https://tunein.com/radio/ABC-Radio-Australia-English-s25557/
 Australia,Sydney 2GB,WS,https://www.2gb.com/listen-live/
-Australia,Radio Newzealand,S1,http://radionz-ice.streamguys.com/national.mp3
+Australia,Radio Newzealand,S1,https://radionz.streamguys1.com/national/national/national/national-mainstream/chunks.m3u8
 Caribbean,Bahamas - Guardian,WS,https://tunein.com/radio/969FM-GuardianRadio-s170242/
 Caribbean,Barbados - VOB,S1,https://ice66.securenetsystems.net/VOB929
 Caribbean,Barbados - VOB,WS,https://tunein.com/radio/Wake-Up-VOB-Country-929-s16653/
 Caribbean,British Virgin Islands,S1,https://streams.radio.co/s39d621120/listen
 Caribbean,British Virgin Islands,WS,https://onlineradiobox.com/vg/zbvi/
-Caribbean,Grenada St. Georges,S1,http://auds1.intacs.com/citysoundfm
+Caribbean,Grenada St. Georges,S1,https://auds1.intacs.com/citysoundfm
 Caribbean,Grenada St. Georges,WS,https://tunein.com/radio/CITYSOUNDFM-975-s89764/
 Caribbean,Jamaica - Power 106.1,S1,http://stream.zenolive.com/63qk6h62p6duv
-Caribbean,Jamaica - Power 106.1,WS,http://go-jamaica.com/power/jplayer/index.php
+Caribbean,Jamaica - Power 106.1,WS,https://go-jamaica.com/power/jplayer/index.php
 South America,Falkland Islands - Radio 88.3,S1,https://streaming.broadcastradio.com:8330/flklnd
 Asia,Hong Kong - RTHK 3,S1,https://stm.rthk.hk/radio3
-Europe,Germany - DW Radio,S1,https://f131.rndfnk.com/ard/dw/dw08/mp3/64/stream.mp3?sid=27vq3mRibkS1u6d2gIkr7NkumOH&token=njipwoktJvmvvt1sfFw8u8tnFLSzT2BRNK_EF1BnPaU&tvf=WfPr9YrN5hZmMTMxLnJuZGZuay5jb20
-Europe,Germany - DW Radio,S2,http://stream.europe1.fr/europe1.aac?aw_0_1st.playerid=lgrdrnwsTuneIn
+Europe,Germany - DW Radio,S1,https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/stream05/streamPlaylist.m3u8
+Europe,Germany - DW Radio,S2,https://stream.europe1.fr/europe1.aac?aw_0_1st.playerid=lgrdrnwsTuneIn
 Europe,Germany - DW Radio,WS,https://tunein.com/radio/DW-Radio-08-s25478/
 Europe,Talk Radio Europe - Malaga Spain,S1,"https://opml.radiotime.com/Tune.ashx?id=s132639&sid=p455581&formats=aac,ogg,mp3,wmpro,wma,wmvoice&partnerId=16&serial=87080ed126da6ab5fef7704b03a3181a"
-UK,LBC,S1,http://media-ice.musicradio.com/LBCLondonMP3Low
-UK,LBC,S2,http://media-ice.musicradio.com/LBCUKMP3Low
-UK,LBC,WS,http://streema.com/radios/play/LBC_Radio
+UK,LBC,S1,https://media-ice.musicradio.com/LBCLondonMP3Low
+UK,LBC,S2,https://media-ice.musicradio.com/LBCUKMP3Low
+UK,LBC,WS,https://streema.com/radios/play/LBC_Radio
 UK,LBC News London,S1,https://icecast.thisisdax.com/LBCNewsLondon
 UK,LBC News London,S2,https://icecast.thisisdax.com/LBCNewsLondonMP3
-UK,LBC News London,S3,http://media-ice.musicradio.com/LBCNewsLondonMP3
+UK,LBC News London,S3,https://media-ice.musicradio.com/LBCNewsLondonMP3
 UK,LBC News UK,S1,https://icecast.thisisdax.com/LBCNewsUK
 UK,LBC News UK,S2,https://icecast.thisisdax.com/LBCNewsUKMP3
 UK,LBC Radio,S1,https://icecast.thisisdax.com/LBC1152
 UK,LBC Radio,S2,https://icecast.thisisdax.com/LBC1152MP3
-UK,LBC Radio,S4,http://media-ice.musicradio.com/LBC1152MP3Low
+UK,LBC Radio,S4,https://media-ice.musicradio.com/LBC1152MP3Low
 UK,BBC Radio 1,WS,https://www.bbc.co.uk/sounds/play/live:bbc_radio_one
 UK,BBC Radio 2,WS,https://www.bbc.co.uk/sounds/play/live:bbc_radio_two
 UK,BBC Radio 3 (Classical),WS,https://www.bbc.co.uk/sounds/play/live:bbc_radio_three
 UK,BBC Radio 4,WS,https://www.bbc.co.uk/sounds/play/live:bbc_radio_fourfm
 UK,BBC Radio 5 Live,WS,https://www.bbc.co.uk/sounds/play/live:bbc_radio_five_live
 UK,BBC Radio Leeds,WS,https://www.bbc.co.uk/sounds/play/live:bbc_radio_leeds
-USA,Atlanta WSB,WS,http://wsbradio.com/
+USA,Atlanta WSB,WS,https://wsbradio.com/
 USA,Boston WBZ,WS,https://www.iheart.com/live/wbz-newsradio-1030-7729/
-USA,Chicago WBBM 780,WS,http://WBBM780.com
+USA,Chicago WBBM 780,WS,https://WBBM780.com
 USA,CRN Talk,WS,https://crntalk.com/#
-USA,Hawaii KHPR NPR,S1,http://khpr-ice.streamguys1.com/khpr2
+USA,Hawaii KHPR NPR,S1,https://khpr-ice.streamguys1.com/khpr2
 USA,Hawaii KHPR NPR,WS,https://www.hawaiipublicradio.org/where-to-listen
 USA,Largo FL WWBA 820,S1,http://ice41.securenetsystems.net/WWBA
 USA,Largo FL WWBA 820,WS,https://tunein.com/radio/820-WWBA-s30995/
 USA,Los Angeles KABC,WS,https://www.kabc.com/
 USA,Los Angeles KIIS,WS,https://ca.radio.net/s/kiis1027
 USA,Los Angeles KPFK,WS,https://www.kpfk.org/
-USA,Nashville WSM,S1,http://stream01048.westreamradio.com/wsm-am-mp3
+USA,Nashville WSM,S1,https://ais-sa8.cdnstream1.com/3666_96.aac
 USA,Nashville WSM,WS,https://wsmradio.com/listen-live/
 USA,"New York, WABC 770",WS,https://wabcradio.com/
 USA,"New York, WABC 770",WS,https://www.talkstreamlive.com/program/77_wabc_radio
@@ -138,23 +138,23 @@ USA,"New York, WABC 770",WS,https://www.audacy.com/stations/wcbs880
 USA,Orlando FLY Music),WS,https://fly1031orlando.com/
 USA,Orlando WDBO News,S1,https://cmg.streamguys1.com/orl1073/orl1073-tunein.mp3
 USA,Orlando WDBO News,WS,https://www.wdbo.com/
-USA,Orlando WKQK Space Coast Information,WS,http://www.radio1300.com/
-USA,Orlando WOMX,WS,http://www.mix1051.com/
-USA,Orlando WORL (Conservative Talk),S1,https://playerservices.streamtheworld.com/api/livestream-redirect/WORLAM.mp3?DIST=TuneIn&TGT=TuneIn&maxServers=2&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTY4NDUwMDA5MCwiaXNzIjoidGlzcnYifQ.sJN0zCtjjazR7OMUpaTGNvu6gcSn66aOBGDsgecv96Q
-USA,Orlando WORL (Conservative Talk),S2-aac,https://playerservices.streamtheworld.com/api/livestream-redirect/WORLAMAAC.aac?DIST=TuneIn&TGT=TuneIn&maxServers=2&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTY4NDUwMDA5MCwiaXNzIjoidGlzcnYifQ.sJN0zCtjjazR7OMUpaTGNvu6gcSn66aOBGDsgecv96Q
+USA,Orlando WKQK Space Coast Information,WS,https://www.radio1300.com/
+USA,Orlando WOMX,WS,https://www.mix1051.com/
+USA,Orlando WORL (Conservative Talk),S1,https://playerservices.streamtheworld.com/api/livestream-redirect/WORLAM.mp3
+USA,Orlando WORL (Conservative Talk),S2-aac,https://playerservices.streamtheworld.com/api/livestream-redirect/WORLAMAAC.aac
 USA,Orlando WORL (Conservative Talk),WS,https://tunein.com/radio/950-The-Answer-Orlando-s23187/
 USA,Pensacola WUWF,WS,http://jrabold.net/radio/7wuwf.shtml
 USA,Phoenix KFYI,WS,https://www.iheart.com/live/550-kfyi-37/
-USA,Phoenix KTAR News,S1-aac,https://bonneville.cdnstream1.com/2698_48.aac?aw_0_1st.playerid=TuneIn&DIST=TuneIn&TGT=TuneIn&maxServers=2&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRuZXIiOnRydWUsImlhdCI6MTY4NDUwMDQwMywiaXNzIjoidGlzcnYifQ.q_f-YXW41wQ2dsXL_pluaLXZhOzeEKyP1P2OvnsfqZg&aw_0_1st.playerid=LogitechSqueeze&aw_0_1st.skey=1684500403&lat=45.3973&lon=-75.6883&aw_0_1st.abtest=&partnerId=LogitechSqueeze&aw_0_1st.stationId=s33477&aw_0_1st.premium=false&source=TuneIn&aw_0_1st.platform=tunein&aw_0_1st.genre_id=g255&aw_0_1st.class=talk&aw_0_1st.ads_partner_alias=LogitechSqueeze&aw_0_azn.planguage=en
+USA,Phoenix KTAR News,S1-aac,https://bonneville.cdnstream1.com/2698_48.aac
 USA,Phoenix KTAR News,WS,https://ktar.com/
 USA,Tampa WUSF NPR,WS,https://wusfnews.wusf.usf.edu/
 USA,West Palm Beach WFTL,S1,https://playerservices.streamtheworld.com/api/livestream-redirect/WFTLAM.mp3
 USA,West Palm Beach WFTL,WS,https://live.850wftl.com/listen?utm_source=station-website&utm_medium=widget&utm_campaign=livebar
 Old Time Radio,Rokit Radio,WS,https://rokitradio.com/
 Old Time Radio,Yesterday Red Network,S1,https://media.classicairwaves.com:8020/stream
-Old Time Radio,Yesterday Red Network,WS,http://www.yesterdayusa.com/
+Old Time Radio,Yesterday Red Network,WS,https://www.yesterdayusa.com/
 Old Time Radio,Yesterday Blue Network,S1,https://media.classicairwaves.com:8018/stream
-Old Time Radio,Yesterday Blue Network,WS,http://www.yesterdayusa.com/
+Old Time Radio,Yesterday Blue Network,WS,https://www.yesterdayusa.com/
 Old Time Radio,OTR-105,WS,https://tunein.com/radio/OTR-105-s255829/
 Old Time Radio,Old Time Radio Internet Archive,WS,https://archive.org/details/oldtimeradio
 Old Time Radio,Old Time Radio,WS,https://oldtime.radio/
@@ -182,38 +182,38 @@ Podcasts,Podchaser,WS,https://www.podchaser.com
 Podcasts,Quirks and Quarks,WS,https://www.cbc.ca/listen/live-radio/1-51-quirks-and-quarks
 Podcasts,Terry O'Reilly: Under the Influence,WS,https://www.cbc.ca/radio/podcasts/arts-culture/under-the-influence/
 Podcasts,Sidney O'Reilly: We Regret To Inform You,WS,https://www.cbc.ca/listen/live-radio/1-2045-we-regret-to-inform-you
-Music,1.FM Back to the 50s & 60s,S1,http://strm112.1.fm/60s_70s_mobile_mp3
+Music,1.FM Back to the 50s & 60s,S1,https://strm112.1.fm/60s_70s_mobile_mp3
 Music,1.FM Back to the 50s & 60s,S2,https://nl4.mystreaming.net/uber/boomerang1960s/icecast.audio
-Music,1.FM Back to the 50s & 60s,S3,http://stream.antenne.de:80/antenne
-Music,1.FM Back to the 50s & 60s,S4,http://stream.antenne.de:80/oldies-but-goldies
-Music,1.FM Back to the 50s & 60s,S5,http://stream.antenne.de:80/chillout
+Music,1.FM Back to the 50s & 60s,S3,https://stream.antenne.de/antenne/stream/mp3
+Music,1.FM Back to the 50s & 60s,S4,https://stream.antenne.de/oldies-but-goldies/stream/mp3
+Music,1.FM Back to the 50s & 60s,S5,https://stream.antenne.de/chillout/stream/mp3
 Music,1.FM Back to the 50s & 60s,WS,https://tunein.com/radio/1FM---Back-To-The-50s--60s-Radio-s47713/
 Music,1000 HITS 60s,S1,http://213.32.121.35:8020/radio.mp3
-Music,181.FM Classic Hits,S1,http://listen.181fm.com/181-greatoldies_128k.mp3
-Music,181.FM Classic Hits,WS,http://player.181fm.com/?station=181-greatoldies
+Music,181.FM Classic Hits,S1,https://listen.181fm.com/181-greatoldies_128k.mp3
+Music,181.FM Classic Hits,WS,https://player.181fm.com/?station=181-greatoldies
 Music,SHOUTcast - Best 60s,S1,http://164.132.158.45:8030/radio.mp3
-Music,Totally Radio 60s,S1,http://23203.live.streamtheworld.com/T_RAD_60S_S01.mp3
+Music,Totally Radio 60s,S1,https://23203.live.streamtheworld.com/T_RAD_60S_S01.mp3
 Music,Totally Radio 60s,WS,https://www.radio-australia.org/totally-radio-60s
 Music,Best 60's Hits,S1,https://tunein-live-b.cdnstream1.com/3921_128.mp3
 Music,Radio Paradise,S1,https://stream.radioparadise.com/mp3-320
-Music,Radio Paradise,WS,http://www.radioparadise.com/
+Music,Radio Paradise,WS,https://www.radioparadise.com/
 Music,Accuradio - Celtic,WS,https://www.accuradio.com/celtic-music/?name=Celtic%20Legends&b0=Celtic
 Music,Greatest Hits 1960s Oldies But Goodies,WS,https://www.youtube.com/watch?v=3TMhYjxOmtE
 Music,internet-radio.com,WS,https://www.internet-radio.com/
 Radio,4shared.com,WS,https://www.4shared.com
 Radio,Accuradio,WS,https://www.accuradio.com/
-Radio,Beatles Radio,WS,http://www.beatlesradio.com/
+Radio,Beatles Radio,WS,https://www.beatlesradio.com/
 Radio,iHeart Radio,WS,https://www.iheartradio.ca/home
 Radio,mytuner-radio.com,WS,https://mytuner-radio.com/
 Radio,radio-canada-online.com,WS,https://www.radio-canada-online.com/
-Radio,radio.garden,WS,http://radio.garden/
+Radio,radio.garden,WS,https://radio.garden/
 Radio,radioonlinelive.com,WS,https://radioonlinelive.com/
-Radio,radiostationworld.com,WS,http://radiostationworld.com/
+Radio,radiostationworld.com,WS,https://radiostationworld.com/
 Radio,Shout Cast,WS,https://directory.shoutcast.com/
 Radio,Spotify,WS,https://www.spotify.com/ca-en/
 Radio,Streema,WS,https://streema.com/
 Radio,Talk Stream Live,WS,http://talkstreamlive.com/
-Radio,TuneIn.com,WS,http://tunein.com/
+Radio,TuneIn.com,WS,https://tunein.com/
 Radio,UK and Irish Radio Stations,WS,http://www.radiofeeds.co.uk/
 Radio,vtuner.com,WS,https://vtuner.com/setupapp/guide/asp/BrowseStations/startpage.asp
 Aircraft,CYOW: Ottawa,S1,http://d.liveatc.net/cyow3
@@ -224,7 +224,7 @@ Aircraft,CYUL: Montreal Tower,WS,https://www.liveatc.net/flisten.php?mount=cyul_
 Aircraft,CZUL: Montreal Center,WS,https://www.liveatc.net/hlisten.php?mount=cyul_ctr_mtl
 Aircraft,LiveATC,WS,https://www.liveatc.net/
 Aircraft,LiveATC - Mobile,WS,https://m.liveatc.net/
-Hurricane Watch,Hurricane Watch,WS,http://hwn.org/
+Hurricane Watch,Hurricane Watch,WS,https://hwn.org/
 Hurricane Watch,Hurricane Watch,WS,http://audio.arert.net/
 Public Service,Edmonton - Fire Rescue,WS,https://www.broadcastify.com/webPlayer/31117
 Public Service,Ottawa - All Emergency Services Scanners,WS,https://www.broadcastify.com/listen/mid/183
@@ -236,7 +236,7 @@ Ham Radio,rac.ca,WS,https://www.rac.ca/
 Ham Radio,hambone.ca,WS,https://hambone.ca/
 Ham Radio,Canadian Amateur Radio Operators (Facebook),WS,https://www.facebook.com/groups/2624005010
 Ham Radio,Canadian Callsign Database,WS,https://apc-cap.ic.gc.ca/pls/apc_anon/query_amat_cs$.startup
-Ham Radio,Amateur Search,WS,http://web1.foxhollow.ca/ccd/
+Ham Radio,Amateur Search,WS,https://web1.foxhollow.ca/ccd/
 Ham Radio,Amateur Radio Direction Finding Ottawa,WS,https://ardfottawa.ca/
 Ham Radio,qrz.com,WS,https://www.qrz.com/
 Ham Radio,EchoLink,WS,https://www.echolink.org/
@@ -255,22 +255,22 @@ SDR,"VE3HOA, Ottawa (HF 0-30 Mhz)",WS,http://ve3hoa.ddns.net:8073/
 SDR,0-30 Mhz Eganville Canada,WS,http://22920.proxy.kiwisdr.com:8073/
 SDR,VA3XA Near Metcalf (HF) (Offline?),WS,http://21263.proxy.kiwisdr.com:8073/
 SDR,Atlantic Ocean RADIOFAX Schedule,WS,https://ocean.weather.gov/shtml/atlsch.php
-SDR,Drake R8 Receiver,WS,http://www.chilton.com/R8/receiver.html
+SDR,Drake R8 Receiver,WS,https://www.chilton.com/R8/receiver.html
 SDR,Kiwisdr Map,WS,http://rx.linkfanel.net/
 SDR,Kiwisdr Public,WS,http://kiwisdr.com/public/
 SDR,receiverbook.de,WS,https://www.receiverbook.de/
 SDR,websdr.org,WS,https://websdr.org/
 SDR,Listening to Police PROVOICE in Ottawa Ontario with a 30.00 SDR dongle and a cheap laptop,WS,https://www.youtube.com/watch?v=8j1t3ahlGsA
 Misc,A list of radio stations in Ottawa and Gatineau,WS,https://ottawastart.com/on-the-air-a-list-of-radio-stations-in-ottawa-and-gatineau/
-Misc,Castanet Kelowna,WS,http://www.castanet.net/
+Misc,Castanet Kelowna,WS,https://www.castanet.net/
 Misc,Find URL for radio streams,WS,https://streamurl.link/
-Sports,ESPN,S1,https://tunein.cdnstream1.com/3520_96.mp3?aw_0_1st.playerid=LogitechSqueeze&aw_0_1st.skey=1761010814&lat=45.3677&lon=-75.7357&aw_0_1st.abtest=&partnerId=LogitechSqueeze&aw_0_1st.stationId=s25876&aw_0_1st.premium=false&source=TuneIn&aw_0_1st.platform=tunein&aw_0_1st.genre_id=g2723&aw_0_1st.class=sports&aw_0_1st.ads_partner_alias=ce.LogitechSqueezebox&aw_0_azn.planguage=en&aw_0_1st.is_ondemand=false&aw_0_1st.topicId=na&aw_0_1st.programId=p4683355&aw_0_1st.affiliateIds=a38481%2Ca39100%2Ca39845%2Ca40075%2Ca40349&aw_0_1st.bandId=16
+Sports,ESPN,S1,https://tunein.cdnstream1.com/3520_96.mp3
 Aggregators,radio-browser.info,WS,https://www.radio-browser.info/
 Aggregators,radio.net,WS,https://radio.net
 Aggregators,Online Radio Box,WS,https://onlineradiobox.com/
 Aggregators,Tunein,WS,https://tunein.com/
-Aggregators,media-ice.musicradio.com/,WS,http://media-ice.musicradio.com/
+Aggregators,media-ice.musicradio.com/,WS,https://media-ice.musicradio.com/
 Aggregators,fmstream.org,WS,https://fmstream.org/
-Aggregators,icecast.thisisdax.com,WS,http://icecast.thisisdax.com/
+Aggregators,icecast.thisisdax.com,WS,https://icecast.thisisdax.com/
 Aggregators,Listen Radio live,WS,https://listenradio.live/
 WIFI Radios,"DIY Internet Radio with a Touch World Map – ESP32-S3, 3,700 Stations | Radio Mundial",WS,https://www.youtube.com/watch?app=desktop&v=h7qwVlGDZos
